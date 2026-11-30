@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="MIA_API_4LR.Tests.Integration/MIA_API_4LR.Tests.Integration.csproj" />
+  <Project Path="MIA_API_4LR.Tests.Unit/MIA_API_4LR.Tests.Unit.csproj" />
+  <Project Path="MIA_API_4LR/MIA_API_4LR.csproj" />
+  <Project Path="MIA_LW5.App.Tests/MIA_LW5.App.Tests.csproj" />
+  <Project Path="MIA_LW5.App/MIA_LW5.App.csproj" />
+</Solution>

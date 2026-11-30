@@ -1,0 +1,56 @@
+@MIA_API_4LR_HostAddress = http://localhost:5135
+
+### 1. Логін адміністратора
+POST {{MIA_API_4LR_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@coworking.local",
+  "password": "Admin123!"
+}
+
+### 2. Логін звичайного користувача
+POST {{MIA_API_4LR_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@coworking.local",
+  "password": "User123!"
+}
+
+### 3. Реєстрація нового користувача
+POST {{MIA_API_4LR_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "student@coworking.local",
+  "password": "Student123!"
+}
+
+### 4. Резиденти
+GET {{MIA_API_4LR_HostAddress}}/api/residents
+Accept: application/json
+
+### 5. Робочі зони
+GET {{MIA_API_4LR_HostAddress}}/api/workspaces
+Accept: application/json
+
+### 6. Створити заявку на бронювання (підставити реальні Id)
+POST {{MIA_API_4LR_HostAddress}}/api/bookings
+Content-Type: application/json
+
+{
+  "residentId": "PUT_RESIDENT_ID",
+  "workspaceId": "PUT_WORKSPACE_ID",
+  "startTime": "2026-12-01T10:00:00Z",
+  "durationMinutes": 120,
+  "numberOfGuests": 8
+}
+
+### 7. Підтвердити бронювання
+PUT {{MIA_API_4LR_HostAddress}}/api/bookings/PUT_BOOKING_ID/confirm
+Accept: application/json
+
+### 8. Скасувати бронювання
+PUT {{MIA_API_4LR_HostAddress}}/api/bookings/PUT_BOOKING_ID/cancel
+Accept: application/json

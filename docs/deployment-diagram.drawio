@@ -1,0 +1,95 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17">
+  <diagram id="lw6-deployment" name="Deployment Diagram — Coworking Booking API">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Node 1: Developer Workstation -->
+        <mxCell id="node-dev" value="&lt;&lt;device&gt;&gt;&#xa;Developer Workstation" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=10;spacingRight=10;spacingBottom=5;shape=cube;size=14;direction=south;fontStyle=1;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="30" y="40" width="230" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="art-sln" value="&lt;&lt;artifact&gt;&gt;&#xa;MIA_LW6.slnx&#xa;(MIA_API_4LR + Tests)" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=16;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="55" y="100" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-git" value="&lt;&lt;component&gt;&gt;&#xa;Git CLI / IDE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="55" y="172" width="170" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- Node 2: GitHub -->
+        <mxCell id="node-gh" value="&lt;&lt;cloud&gt;&gt;&#xa;GitHub" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=10;spacingRight=10;spacingBottom=5;shape=cube;size=14;direction=south;fontStyle=1;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="320" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="env-repo" value="&lt;&lt;execution environment&gt;&gt;&#xa;GitHub Repository (branch: main)" style="verticalAlign=top;align=left;spacingTop=6;spacingLeft=8;shape=cube;size=10;direction=south;fontStyle=1;html=1;whiteSpace=wrap;fillColor=#f5eff8;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="345" y="95" width="265" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="art-yml" value="&lt;&lt;artifact&gt;&gt;&#xa;.github/workflows/deploy.yml" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="365" y="135" width="220" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="env-runner" value="&lt;&lt;execution environment&gt;&gt;&#xa;GitHub Actions Runner (ubuntu-latest)" style="verticalAlign=top;align=left;spacingTop=6;spacingLeft=8;shape=cube;size=10;direction=south;fontStyle=1;html=1;whiteSpace=wrap;fillColor=#f5eff8;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="345" y="215" width="265" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-dotnet" value="&lt;&lt;component&gt;&gt;&#xa;.NET 10 SDK (restore &amp; build)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="365" y="260" width="220" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-tests" value="&lt;&lt;component&gt;&gt;&#xa;xUnit Test Runner (87 unit-тестів)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="365" y="308" width="220" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-rcli" value="&lt;&lt;component&gt;&gt;&#xa;Railway CLI (railway up --ci)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="365" y="356" width="220" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Node 3: Railway Cloud Platform -->
+        <mxCell id="node-rw" value="&lt;&lt;cloud&gt;&gt;&#xa;Railway Cloud Platform" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=10;spacingRight=10;spacingBottom=5;shape=cube;size=14;direction=south;fontStyle=1;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="710" y="40" width="320" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="env-docker" value="&lt;&lt;execution environment&gt;&gt;&#xa;Docker Container (aspnet:10.0)" style="verticalAlign=top;align=left;spacingTop=6;spacingLeft=8;shape=cube;size=10;direction=south;fontStyle=1;html=1;whiteSpace=wrap;fillColor=#eff8ee;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="735" y="95" width="265" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="art-dll" value="&lt;&lt;artifact&gt;&gt;&#xa;MIA_API_4LR.dll + Dockerfile" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="755" y="140" width="220" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-kestrel" value="&lt;&lt;component&gt;&gt;&#xa;Kestrel Web Server (0.0.0.0:$PORT)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="755" y="194" width="220" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-api" value="&lt;&lt;component&gt;&gt;&#xa;Coworking Booking REST API&#xa;+ Swagger UI (/swagger, /health)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="755" y="242" width="220" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-env" value="Variables: PORT, MongoDb__*, Jwt__*" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="765" y="294" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="env-mongo" value="&lt;&lt;execution environment&gt;&gt;&#xa;MongoDB Service / Atlas" style="verticalAlign=top;align=left;spacingTop=6;spacingLeft=8;shape=cube;size=10;direction=south;fontStyle=1;html=1;whiteSpace=wrap;fillColor=#eff8ee;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="735" y="365" width="265" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="db-mongo" value="&lt;&lt;database&gt;&gt;&#xa;MongoDB (coworking_lw4)&#xa;users, residents, workspaces, bookings" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="755" y="405" width="220" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Node 4: Client Browser -->
+        <mxCell id="node-client" value="&lt;&lt;device&gt;&gt;&#xa;Client Workstation / Browser" style="verticalAlign=top;align=left;spacingTop=8;spacingLeft=10;spacingRight=10;spacingBottom=5;shape=cube;size=14;direction=south;fontStyle=1;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="140" width="175" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-client" value="&lt;&lt;component&gt;&gt;&#xa;Swagger UI / HTTP Client" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1102" y="200" width="140" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Communication Paths -->
+        <mxCell id="edge-push" value="git push (HTTPS)" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=10;" edge="1" parent="1" source="node-dev" target="env-repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-trigger" value="on: push [main]" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=10;" edge="1" parent="1" source="env-repo" target="env-runner">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-deploy" value="railway up (HTTPS + RAILWAY_TOKEN)" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=10;" edge="1" parent="1" source="comp-rcli" target="env-docker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-mongo" value="MongoDB Wire Protocol" style="endArrow=classic;startArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=10;" edge="1" parent="1" source="env-docker" target="env-mongo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-http" value="HTTPS / REST JSON" style="endArrow=classic;startArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=10;" edge="1" parent="1" source="comp-kestrel" target="comp-client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
