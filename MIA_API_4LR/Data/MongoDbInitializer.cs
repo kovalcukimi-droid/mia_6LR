@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using MongoDB.Driver;
 using MIA_API_4LR.Models;
 
@@ -6,10 +7,12 @@ namespace MIA_API_4LR.Data;
 public class MongoDbInitializer
 {
     private readonly MongoDbContext _context;
+    private readonly ILogger<MongoDbInitializer> _logger;
 
-    public MongoDbInitializer(MongoDbContext context)
+    public MongoDbInitializer(MongoDbContext context, ILogger<MongoDbInitializer> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
     public async Task InitializeAsync()
@@ -21,23 +24,31 @@ public class MongoDbInitializer
 
     private async Task EnsureIndexesAsync()
     {
-        var emailIndex = new CreateIndexModel<User>(
-            Builders<User>.IndexKeys.Ascending(u => u.Email),
-            new CreateIndexOptions { Unique = true, Name = "ux_users_email" });
+        try
+        {
+            var emailIndex = new CreateIndexModel<User>(
+                Builders<User>.IndexKeys.Ascending(u => u.Email),
+                new CreateIndexOptions { Unique = true, Name = "ux_users_email" });
 
-        await _context.Users.Indexes.CreateOneAsync(emailIndex);
+            await _context.Users.Indexes.CreateOneAsync(emailIndex);
 
-        var refreshTokenIndex = new CreateIndexModel<User>(
-            Builders<User>.IndexKeys.Ascending(u => u.RefreshToken),
-            new CreateIndexOptions { Name = "ix_users_refreshToken" });
+            var refreshTokenIndex = new CreateIndexModel<User>(
+                Builders<User>.IndexKeys.Ascending(u => u.RefreshToken),
+                new CreateIndexOptions { Name = "ix_users_refreshToken" });
 
-        await _context.Users.Indexes.CreateOneAsync(refreshTokenIndex);
+            await _context.Users.Indexes.CreateOneAsync(refreshTokenIndex);
 
-        var bookingIndex = new CreateIndexModel<Booking>(
-            Builders<Booking>.IndexKeys.Ascending(b => b.WorkspaceId).Ascending(b => b.StartTime),
-            new CreateIndexOptions { Name = "ix_bookings_workspace_start" });
+            var bookingIndex = new CreateIndexModel<Booking>(
+                Builders<Booking>.IndexKeys.Ascending(b => b.WorkspaceId).Ascending(b => b.StartTime),
+                new CreateIndexOptions { Name = "ix_bookings_workspace_start" });
 
-        await _context.Bookings.Indexes.CreateOneAsync(bookingIndex);
+            await _context.Bookings.Indexes.CreateOneAsync(bookingIndex);
+        }
+        catch (MongoCommandException ex) when (ex.Message.Contains("available disk space", StringComparison.OrdinalIgnoreCase))
+        {
+            // На Railway Trial диск MongoDB може мати < 500 МБ вільного місця, через що createIndexes заборонено сервером.
+            _logger.LogWarning(ex, "Пропущено створення індексів MongoDB через обмеження вільного місця на диску.");
+        }
     }
 
     private async Task SeedUsersAsync()
